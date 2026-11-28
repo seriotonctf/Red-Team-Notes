@@ -1453,6 +1453,8 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 [*] Wrote certificate and private key to 'wsus.pfx'
 ```
 
+Reference: [Using ADCS to attack HTTPS enabled WSUS clients](https://blog.digitrace.de/2026/01/using-adcs-to-attack-https-enabled-wsus-clients/)
+
 ## Persistence
 
 ### Golden Certificate
@@ -1549,12 +1551,10 @@ $ KRB5CCNAME=$username.ccache certipy req -k -no-pass -target $dc_host -dc-host 
 - https://www.bulletproof.co.uk/blog/abusing-esc13-from-linux
 - https://logan-goins.com/2024-05-04-ADCS/
 - https://www.tarlogic.com/blog/ad-cs-esc7-attack/
-- https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-one/
-- https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-2/
-- https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-3/
-- https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-4/
+- Abusing Active Directory Certificate Services by Black Hills: [part 1](https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-one/), [part 2](https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-2/), [part 3](https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-3/), [part 4](https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-4/)
 - https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9
 - https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9#4a82
+- https://blog.digitrace.de/2026/01/using-adcs-to-attack-https-enabled-wsus-clients/
 - https://sensepost.com/blog/2025/diving-into-ad-cs-exploring-some-common-error-messages/
 - https://0xdf.gitlab.io/
 
