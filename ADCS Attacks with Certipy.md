@@ -1063,6 +1063,8 @@ That machine account can then be used for RBCD or further relaying against the D
 
 When the CA runs on the only DC, there is no second server to relay NTLM to. Add a DNS record that points the DC's own name back to you with an empty `CREDENTIAL_TARGET_INFORMATION` structure, coerce the DC over Kerberos, and relay it to itself.
 
+This is Kerberos reflection, the Kerberos counterpart of NTLM reflection. The marshaled suffix on the DNS name makes the coerced DC treat the authentication as aimed at itself, so it sends its own machine credentials to your listener. Relaying NTLM back to the same host is blocked by the no self-relay rule and SMB signing, but a relayed Kerberos ticket carries no MIC, so it can be reflected to the web enrollment endpoint on the DC. Since the CA is the DC, the certificate for the DC account compromises the domain. See [Sysadmins in Shambles (CVE-2025-33073)](https://blog.async.sg/sysadmins-in-shambles.html) and [Pwning Reflection Using NTLM Reflection](https://seriotonctf.github.io/Pwning-Reflection-Using-NTLM-Reflection/).
+
 ```
 $ bloodyAD -u Rosie.Powell -p Cicada123 -d cicada.vl -k --host DC-JPQ225.cicada.vl add dnsRecord DC-JPQ2251UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYBAAAA 10.8.0.210
 [+] DC-JPQ2251UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYBAAAA has been successfully added
