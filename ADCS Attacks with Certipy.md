@@ -20,6 +20,7 @@ A cheatsheet for attacking Active Directory Certificate Services with Certipy, c
 5. [Enumeration](#enumeration)
    - [Find Vulnerable Templates](#find-vulnerable-templates)
    - [Find Everything](#find-everything)
+   - [ACLs Beyond -vulnerable](#acls-beyond--vulnerable)
    - [Kerberos and Proxies](#kerberos-and-proxies)
    - [NetExec](#netexec)
 6. [Certificates](#certificates)
@@ -240,6 +241,10 @@ Saves the full output as text and JSON.
 ```
 certipy find -u $username@$domain -p $password -dc-ip $dc_ip
 ```
+
+### ACLs Beyond -vulnerable
+
+The thing that Certipy and Certify always miss is that `-vulnerable` only checks the context of the user you run it with, so it flags what that one user can abuse right now and nothing else. Templates and the CA are Tier 0, so any write ACL on them, or an ESC1 template a user cannot enroll in yet, is a tiering break worth catching even when no ESC is reachable today. Run `find` without `-vulnerable` to keep the full JSON, then review the object control ACLs yourself, or parse them with [certipyPermParse.py](https://github.com/Yeeb1/shelf/tree/main/tools#certipypermparsepy---parse-certipy-json-output-for-acl-anomalies), which flags inbound ACLs from principals that are not Domain Admin.
 
 ### Kerberos and Proxies
 
@@ -1735,6 +1740,7 @@ $ KRB5CCNAME=$username.ccache certipy req -k -no-pass -target $dc_host -dc-host 
 - https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9#4a82
 - https://blog.digitrace.de/2026/01/using-adcs-to-attack-https-enabled-wsus-clients/
 - https://sensepost.com/blog/2025/diving-into-ad-cs-exploring-some-common-error-messages/
+- [certipyPermParse.py by Yeeb1](https://github.com/Yeeb1/shelf/tree/main/tools#certipypermparsepy---parse-certipy-json-output-for-acl-anomalies)
 - https://0xdf.gitlab.io/
 
 ## Practice
