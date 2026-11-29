@@ -1740,7 +1740,7 @@ $ KRB5CCNAME=$username.ccache certipy req -k -no-pass -target $dc_host -dc-host 
 - https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9#4a82
 - https://blog.digitrace.de/2026/01/using-adcs-to-attack-https-enabled-wsus-clients/
 - https://sensepost.com/blog/2025/diving-into-ad-cs-exploring-some-common-error-messages/
-- [certipyPermParse.py by Yeeb1](https://github.com/Yeeb1/shelf/tree/main/tools#certipypermparsepy---parse-certipy-json-output-for-acl-anomalies)
+- [certipyPermParse.py by Yeeb](https://github.com/Yeeb1/shelf/tree/main/tools#certipypermparsepy---parse-certipy-json-output-for-acl-anomalies)
 - https://0xdf.gitlab.io/
 
 ## Practice
